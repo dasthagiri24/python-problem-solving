@@ -170,3 +170,54 @@ def hollow_diamond(n):
 
 
 hollow_diamond(5)
+
+#two sum problem
+n = [2, 7, 11, 15]
+target = 9
+for i in range(len(n)):
+    for j in range(i + 1, len(n)):
+        if n[i] + n[j] == target:
+            print([n[i], n[j]])
+        break
+    
+#all zeroes to end 
+num = [1, 0, 3, 0, 8, 7, 0, 9]
+n = len(num)
+i = 0
+while i < n:
+    if num[i] == 0:
+        j = i + 1
+        while j < n:
+            if num[j] != 0:
+                temp = num[i]
+                num[i] = num[j]
+                num[j] = temp
+                break
+            j += 1
+    i += 1
+print(num)
+
+# trapping rain water problem
+def trap_rain_water(arr):
+  lm=0
+  rm=0
+  i = 0
+  j = len(arr) - 1
+  ans= 0
+  while(i<j):
+    if(arr[i]<=arr[j]):
+        if(arr[i]<lm):
+            ans += min(lm, arr[j]) - arr[i]
+        lm = max(arr[i], lm)
+        i += 1
+    else:
+        if(arr[j]<rm):
+            ans += min(rm, arr[i]) - arr[j]
+        rm = max(arr[j], rm)
+        j -= 1
+        
+  return ans   
+arr=[2,4,3,5,4,1,4,5,3]
+print(trap_rain_water(arr))
+
+    
